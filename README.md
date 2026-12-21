@@ -8,12 +8,19 @@ A curated list of awesome Rust analysis and verification tools, including linter
 
 ## Table of contents
 
-- [Linters](#linters)
-- [Static Checkers](#static-checkers)
-- [Dynamic Checkers](#dynamic-checkers)
-- [Verifiers](#verifiers)
-- [Dependency & Supply Chain Security](#dependency--supply-chain-security)
-- [Academic Papers](#academic-papers)
+- [Awesome Rust Analysis \& Verification](#awesome-rust-analysis--verification)
+  - [Table of contents](#table-of-contents)
+  - [Linters](#linters)
+  - [Static Checkers](#static-checkers)
+  - [Dynamic Checkers](#dynamic-checkers)
+  - [Verifiers](#verifiers)
+  - [Dependency \& Supply Chain Security](#dependency--supply-chain-security)
+  - [Academic Papers](#academic-papers)
+    - [Static Analysis Papers (no source code yet)](#static-analysis-papers-no-source-code-yet)
+    - [Dynamic Analysis Papers (no source code yet)](#dynamic-analysis-papers-no-source-code-yet)
+    - [Verification Papers (no source code yet)](#verification-papers-no-source-code-yet)
+  - [Thanks](#thanks)
+  - [License](#license)
 
 ---
 
@@ -53,6 +60,11 @@ A curated list of awesome Rust analysis and verification tools, including linter
 | [the-janitor](https://github.com/janitor-security/the-janitor) | Rust static-analysis security research platform for IFDS, Z3/Kani proof obligations, exploit-witness generation | MIR, LLVM IR | Security vulnerabilities, Memory safety | Static Analysis, Symbolic Execution | 2026-08-10 |
 | [Crema](https://github.com/AFx3/crema-static-analyzer) | Static analysis tool for Rust-C FFI detecting memory leaks, double-free and use-after-free in pure unsafe Rust and Rust-C interaction. Paper: [SEFM'25](https://doi.org/10.1007/978-3-032-10444-1_11) | LLVM IR (SVF) | Memory leak, Double-free, Use-after-free (FFI) | Static Value-Flow Analysis | 2025-12-06 |
 | [Rust-IR-BERT](https://github.com/Boshra-01/Rust-IR-BERT) | Machine Learning-Based Vulnerability Detection in Rust Code Using LLVM IR and Transformer Model. Paper: [Machine Learning and Knowledge Extraction](https://www.mdpi.com/2504-4990/7/3/79) | Source Code, LLVM IR | Vulnerabilities | BERT | 2025-10-20 |
+| [CULPA](https://zenodo.org/records/20740755) | CULPA: Universal Detection of Memory-Safety Bugs in Unsafe Rust Through the Lens of Safety Requirements. [USENIX Security'26](https://www.usenix.org/conference/usenixsecurity26/presentation/chen-hung-mao) | Unsafe Rust, Library APIs | Memory-safety bugs caused by violated safety requirements | Safety-requirement predicates, Requirement Graph, Static Analysis | |
+| [COIN](https://zenodo.org/records/20769181) | The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs. [CCS'26](https://mainarke.github.io/assets/papers/ccs26_xiang.pdf) | Source | Finds Unsound APIs with a fine-tuned LLM | LLM | |
+| [SafeDep](https://zenodo.org/records/21695976) | SafeDep: Detecting State Mutation Unsoundness in Rust via Dependency Slicing and LLM Reasoning. [ASE'26](https://dl.acm.org/doi/10.1145/3832783.3837481) | Source, MIR | Mutability-induced Unsoundness | Static Analysis, LLM | |
+| [Crustify](https://github.com/crustify-rs/crustify) | Agentic Discovery of Soundness Bugs in Safe Rust Bindings. [arxiv'26](https://arxiv.org/abs/2611.31813) | Source | Detection of general unsoundness. Generic pipeline; no specific patterns. | Agentic LLMs | |
+
 
 ---
 
@@ -162,11 +174,14 @@ A curated list of awesome Rust analysis and verification tools, including linter
 | RustC4 | Leveraging Large Language Model to Assist Detecting Rust Code Comment Inconsistency. [ASE'24](https://dl.acm.org/doi/10.1145/3691620.3695010) | AST | Code Comment Inconsistency | LLM |
 | RustC4++ | RustC4++: Improving Rust Code-Comment Inconsistency Detection via Hybrid LLM and Static Analysis. [OOPSLA'26](https://dl.acm.org/doi/epdf/10.1145/3800689) | AST | Code Comment Inconsistency | LLM, Static Analysis, SMT |
 | HALURust | HALURust: Exploiting Hallucinations of Large Language Models to Detect Vulnerabilities in Rust. [arXiv'25](https://arxiv.org/abs/2503.10793) | Source Code | Vulnerabilities | LLM, Static Analysis |
-| CULPA | CULPA: Universal Detection of Memory-Safety Bugs in Unsafe Rust Through the Lens of Safety Requirements. [USENIX Security'26](https://www.usenix.org/conference/usenixsecurity26/presentation/chen-hung-mao) | Unsafe Rust, Library APIs | Memory-safety bugs caused by violated safety requirements | Safety-requirement predicates, Requirement Graph, Static Analysis |
 | RUXt | Compositional Bug Detection for Internally Unsafe Libraries: A Logical Approach to Type Unsoundness. [ECOOP'25](https://doi.org/10.4230/LIPIcs.ECOOP.2025.5) | Safe APIs with internally unsafe implementations | Type unsoundness, Undefined Behavior | Incorrectness Separation Logic, Under-approximate Compositional Symbolic Execution |
 | craft | Automated Fault Tree Generation for Rust Programs. [EDCC'24](https://doi.ieeecomputersociety.org/10.1109/EDCC61798.2024.00022) | - | Fault Tree | Static Program Analysis |
 | PanicFI | An Infrastructure for Fixing Panic Bugs in Real-World Rust Programs. [PanicFI](https://www.arxiv.org/pdf/2408.03262) | HIR, AST | Fixing Panic Bugs | Pattern Matching |
 | rustc++ | rustc++: Facilitating Advanced Analysis of Rust Code. [rustc++](https://dl.acm.org/doi/epdf/10.1145/3722041.3723102) | MIR, LLVM IR | Enhance MIR & pass metadata for analysis | Metadata |
+| Rover | Rover: A Hybrid Approach to Detecting Out-of-Bounds Memory Access Vulnerabilities in Rust Foreign Function Interactions. [S&P'27](https://www.computer.org/csdl/proceedings-article/sp/2027/553600c459/2lvCVX3v7nW) | Mir, LLVM IR | Finds cross-language OOB bugs by having the same domain across different IRs | Static Analysis |
+| UnsafeChecker | UnsafeChecker: Finding Soundness Bugs in Rust Safe Abstractions. [arxiv'26](https://arxiv.org/pdf/2609.09641v1) | MIR | Propagates safety invariants to detect soundness violations in Rust-only code | Static Analysis | 
+| RustRewind | Safe Calls, Broken Contracts: Detecting Unsound Encapsulation of Unsafe Calls in Rust Libraries. [arxiv'26](https://arxiv.org/pdf/2612.19207) | AST | Uses LLMs to translate prose safety contracts into predefined conditions checkable with symbolic execution | LLM, Symbolic Execution |
+| FerroLens | FerroLens: Detecting Flawed Safety Comments and Resulting Soundness Bugs in Rust-for-Linux [arxiv'26](https://arxiv.org/pdf/2612.15912) | Source | Uses LLMs to double-check safety contracts in the Rust-For-Linux project (akin to Safe4U) | LLM |
 
 ### Dynamic Analysis Papers (no source code yet)
 
